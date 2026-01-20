@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Love Messages 💖</title>
+    <style>
+        body {background-color:#fff0f6;font-family:Arial, sans-serif;text-align:center;padding-top:40px;}
+        h1{color:#c9184a;}
+        img{width:200px;border-radius:15px;margin:20px 0;}
+        .btn{display:block;margin:10px auto;padding:12px 25px;font-size:16px;border:none;border-radius:12px;background-color:#ff4d6d;color:white;width:240px;cursor:pointer;}
+        .btn:hover{background-color:#d6336c;}
+    </style>
+</head>
+<body>
+
+<h1 id="msg">Choose an option 💕</h1>
+<img id="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+<div id="buttons">
+    <button class="btn" onclick="firstOption('love')">Love You 💖</button>
+    <button class="btn" onclick="firstOption('miss')">Miss You 🥺</button>
+    <button class="btn" onclick="firstOption('smile')">Smile 😊</button>
+</div>
+
+<script>
+function firstOption(choice){
+    let b=document.getElementById("buttons");
+    b.innerHTML="";
+    if(choice==='love'){
+        document.getElementById("msg").innerText="Love You 💖 - Pick one!";
+        document.getElementById("gif").src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif";
+        b.innerHTML=`
+        <button class="btn" onclick="secondOption('You Are Special ✨','https://media.giphy.com/media/l0MYGb1LuZ3n7dRnO/giphy.gif')">You Are Special ✨</button>
+        <button class="btn" onclick="secondOption('Always Thinking 💭','https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif')">Always Thinking 💭</button>
+        <button class="btn" onclick="secondOption('My Heart ❤️','https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif')">My Heart ❤️</button>
+        <button class="btn" onclick="secondOption('Forever Yours 💞','https://media.giphy.com/media/l4EoTh98u7mD8/giphy.gif')">Forever Yours 💞</button>`;
+    } else if(choice==='miss'){
+        document.getElementById("msg").innerText="Miss You 🥺 - Pick one!";
+        document.getElementById("gif").src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif";
+        b.innerHTML=`
+        <button class="btn" onclick="secondOption('Hug You Soon 🤗','https://media.giphy.com/media/l0MYu5M3Kf5uJcR5W/giphy.gif')">Hug You Soon 🤗</button>
+        <button class="btn" onclick="secondOption('Thinking Of You 💭','https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif')">Thinking Of You 💭</button>
+        <button class="btn" onclick="secondOption('Wish You Here 💞','https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif')">Wish You Here 💞</button>
+        <button class="btn" onclick="secondOption('Missing Your Smile 😄','https://media.giphy.com/media/3o6Zt6ML6BklcajjsA/giphy.gif')">Missing Your Smile 😄</button>`;
+    } else if(choice==='smile'){
+        document.getElementById("msg").innerText="Smile 😊 - Pick one!";
+        document.getElementById("gif").src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif";
+        b.innerHTML=`
+        <button class="btn" onclick="secondOption('Your Smile 😄','https://media.giphy.com/media/3o6Zt6ML6BklcajjsA/giphy.gif')">Your Smile 😄</button>
+        <button class="btn" onclick="secondOption('Brighten Day 🌟','https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif')">Brighten Day 🌟</button>
+        <button class="btn" onclick="secondOption('Stay Happy 🌸','https://media.giphy.com/media/l0HlRm3GZsQH/giphy.gif')">Stay Happy 🌸</button>
+        <button class="btn" onclick="secondOption('Shine Always ✨','https://media.giphy.com/media/3o7TKU8RvQuomFfUUU/giphy.gif')">Shine Always ✨</button>`;
+    }
+}
+
+function secondOption(msg,gifUrl){
+    document.getElementById("msg").innerText=msg;
+    document.getElementById("gif").src=gifUrl;
+    document.getElementById("buttons").innerHTML=`<button class="btn" onclick="reloadPage()">Go Back 🔄</button>`;
+}
+
+function reloadPage(){location.reload();}
+</script>
+
+</body>
+  </html>
